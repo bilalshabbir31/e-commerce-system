@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { validationResult } from "express-validator";
-import authService from "../service/authService";
+import authService from "../services/authService";
 
 const registerUser = async (req: Request, res: Response) => {
   // validate request body
