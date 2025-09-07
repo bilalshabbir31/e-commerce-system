@@ -28,7 +28,7 @@ const loginUser = async (req: Request, res: Response) => {
     const response = await authService.loginUser(email, password);
     res.status(response.status).json(response.data);
   } catch (error) {
-        return res.status(500).json("Internal Server Error");
+    return res.status(500).json("Internal Server Error");
 
   }
 }
