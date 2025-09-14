@@ -1,6 +1,7 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import productRouter from "./router/productRouter"
+import { startGrpcServer } from './grpc/server';
 
 dotenv.config();
 
@@ -15,5 +16,11 @@ app.use(express.json());
 app.use("/products", productRouter);
 
 app.listen(PORT, () => {
-  console.log(`Product Service is running on PORT: ${PORT}`)
+  try {
+    console.log(`Product Service is running on PORT: ${PORT}`)
+    startGrpcServer();
+  } catch (error) {
+    console.log(error)
+    process.exit(1);
+  }
 });

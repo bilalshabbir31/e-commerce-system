@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package product;
+
+service ProductService {
+  rpc CheckProduct (CheckProductRequest) returns (CheckProductResponse);
+}
+
+message CheckProductRequest {
+  string productId = 1;
+}
+
+message CheckProductResponse {
+  bool exists = 1;
+}
