@@ -1,6 +1,7 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import authRouter from './routes/authRoutes';
+import { startGrpcServer } from './grpc/server';
 
 dotenv.config();
 
@@ -15,5 +16,13 @@ app.use(express.json());
 app.use("/auth", authRouter);
 
 app.listen(PORT, () => {
-  console.log(`Auth Service is running on PORT: ${PORT}`)
+  try {
+    console.log(`Auth Service is running on PORT: ${PORT}`)
+
+    // start gRPC server
+    startGrpcServer();
+  } catch (error) {
+    console.log("Failed to Start Auth Service");
+    process.exit(1)
+  }
 });
