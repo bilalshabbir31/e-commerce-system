@@ -5,5 +5,5 @@ export const createOrderValidator = [
   body("status").isString().notEmpty().withMessage("Status is required"),
   body("totalAmount").isNumeric()
     .isFloat({ min: 0.01 }).withMessage("totalAmount must be a number greater than 0"),
-  body("items").isArray().notEmpty().withMessage("Items is required")
+  body("orderItems").isArray().notEmpty().withMessage("Items is required")
 ];
