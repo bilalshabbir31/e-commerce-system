@@ -7,7 +7,7 @@ export const checkUserGrpc = (userId: number): Promise<boolean> => {
         console.log('grpc CheckUser error:', error);
         return reject(error);
       }
-      resolve(response);
+      resolve(response.exists);
     })
   })
 }
