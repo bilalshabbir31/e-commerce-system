@@ -85,6 +85,19 @@ const deleteById = async (id: string) => {
   }
 }
 
-const productService = { createProduct, updateProduct, findById, deleteById, getAll };
+const getProductById = async (id: string) => {
+  try {
+    const existingProduct = await Prisma.product.findUnique({ where: { id }});
+    if (!existingProduct) {
+      return false
+    }
+
+    return true
+  } catch (error) {
+    return error
+  }
+}
+
+const productService = { createProduct, updateProduct, findById, deleteById, getAll, getProductById };
 
 export default productService;

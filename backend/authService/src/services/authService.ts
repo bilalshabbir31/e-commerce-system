@@ -43,9 +43,16 @@ const loginUser = async (email: string, password: string) => {
 
     // generate token
     const token = jwt.sign(
-      { userId: existingUser.id },
+      {
+        user: {
+          name: existingUser.name,
+          email: existingUser.email,
+          id: existingUser.id,
+          role: existingUser.role
+        }
+      },
       process.env.JWT_SECRET as string,
-      { expiresIn: '2h' }
+      { expiresIn: '24h' }
     );
     return { status: 200, data: { message: 'Login successful', token } };
   } catch (error) {
