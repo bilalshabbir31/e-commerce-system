@@ -6,8 +6,14 @@ service ProductService {
   rpc CheckProduct (CheckProductRequest) returns (CheckProductResponse);
 }
 
-message CheckProductRequest {
+message OrderItem {
   string productId = 1;
+  int32 quantity = 2;
+  double unitPrice = 3;
+}
+
+message CheckProductRequest {
+  repeated OrderItem orderItems = 1;
 }
 
 message CheckProductResponse {
