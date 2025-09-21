@@ -85,19 +85,45 @@ const deleteById = async (id: string) => {
   }
 }
 
-const getProductById = async (id: string) => {
+const checkStockAvailability = async (items: any[]) => {
   try {
-    const existingProduct = await Prisma.product.findUnique({ where: { id }});
-    if (!existingProduct) {
-      return false
-    }
+    const productIds = items.map(item => item.productId);
+    const products = await Prisma.product.findMany({
+      where: {
+        id: {
+          in: productIds
+        },
+      }, select: {
+        id: true,
+        stockQuantity: true
+      }
+    });
 
-    return true
+    const stockMap = new Map<string, number>(
+      products.map(product => [product.id, product.stockQuantity])
+    );
+
+    for (const item of items) {
+      const { productId, quantity } = item;
+      const stockQuantity = stockMap.get(productId);
+
+      // Check if product exists and has enough stock
+      if (stockQuantity === undefined) {
+        console.log(`Product not found: ${productId}`);
+        return false;
+      }
+      if (stockQuantity < quantity) {
+        console.log(`Insufficient stock for product ${productId}: ${stockQuantity} available, ${quantity} requested`);
+        return false;
+      }
+    }
+    return true;
   } catch (error) {
     return error
   }
 }
 
-const productService = { createProduct, updateProduct, findById, deleteById, getAll, getProductById };
+
+const productService = { createProduct, updateProduct, findById, deleteById, getAll, checkStockAvailability };
 
 export default productService;
