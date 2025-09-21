@@ -33,7 +33,7 @@ model Order {
 model OrderItems {
   id String @id @default(uuid())
   order Order @relation(fields: [orderId], references: [id])
-  orderId String @unique
+  orderId String
   productId String
   quantity Int
   unitPrice Float
