@@ -18,7 +18,7 @@ const createOrder = async (req: Request, res: Response) => {
       res.status(400).json("User does not exist")
     }
 
-    const productExist = await checkProductGrpc(orderItems[0].productId);
+    const productExist = await checkProductGrpc(orderItems);
 
     if (!productExist) {
       res.status(400).json("Product does not exist")
@@ -34,7 +34,6 @@ const createOrder = async (req: Request, res: Response) => {
     const response = await orderService.createOrder(order);
     
     res.status(response.status).json(response.data);
-
   } catch (error) {
     return res.status(500).json("Internal Server Error");
   }
