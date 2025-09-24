@@ -4,3 +4,9 @@ export interface Order {
   totalAmount: number;
   orderItems: any[]
 }
+
+export interface OrderItems {
+  productId: string;
+  quantity: number;
+  unitPrice: number;
+}

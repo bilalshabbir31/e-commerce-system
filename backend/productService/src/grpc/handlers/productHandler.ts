@@ -3,8 +3,8 @@ import productService from '../../services/productService';
 
 export const checkProduct = async (call: any, callback: any) => {
   try {
-    const productId = String(call.request.productId);
-    const exists = await productService.getProductById(productId);
+    const orderItems = call.request.orderItems || [];
+    const exists = await productService.checkStockAvailability(orderItems);
     callback(null, { exists });
   } catch (error) {
     console.error(error)
