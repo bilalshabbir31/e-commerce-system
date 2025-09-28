@@ -4,6 +4,8 @@ import { checkUserGrpc } from "../grpc/services/userGrpcService";
 import { checkProductGrpc } from "../grpc/services/productGrpcService";
 import { Order } from "../../types/orders";
 import orderService from "../services/orderService";
+import { publishEvent } from "../../../shared/kafka/producer";
+import { ORDER_CREATED_EVENT } from "../../../shared/kafka/topics";
 
 const createOrder = async (req: Request, res: Response) => {
   const errors = validationResult(req);
@@ -32,7 +34,14 @@ const createOrder = async (req: Request, res: Response) => {
     }
 
     const response = await orderService.createOrder(order);
-    
+
+    const productIds = orderItems.map((item: any) => ({
+      [item.productId]: item.quantity
+    }));
+
+    // Publish Event
+    await publishEvent(ORDER_CREATED_EVENT, { productIds });
+
     res.status(response.status).json(response.data);
   } catch (error) {
     return res.status(500).json("Internal Server Error");
