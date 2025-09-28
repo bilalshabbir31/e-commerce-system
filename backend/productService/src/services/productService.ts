@@ -123,7 +123,39 @@ const checkStockAvailability = async (items: any[]) => {
   }
 }
 
+const reduceStockOnOrderCreated = async (items: any) => {
+  try {
+    for (const item of items) {
+      const [productId, quantity] = Object.entries(item)[0] as any;      
+      const product = await Prisma.product.findUnique({ where: { id: productId } });
+      if (!product) {
+        console.warn(`Product not found: ${productId}`);
+        continue;
+      }
 
-const productService = { createProduct, updateProduct, findById, deleteById, getAll, checkStockAvailability };
+      if (product.stockQuantity < quantity) {
+        throw new Error(`Insufficient stock for product ${productId}: available=${product.stockQuantity}, requested=${quantity}`);
+      }
+
+      await Prisma.product.update({
+        where: {
+          id: productId
+        },
+        data: {
+          stockQuantity: {
+            decrement: quantity
+          }
+        }
+      })
+      console.log(`Reduced stock for product ${productId} by ${quantity}`);
+    }
+  } catch (error: any) {
+    console.error(`Failed to reduce stock: ${error.message}`);
+    return error
+  }
+}
+
+
+const productService = { createProduct, updateProduct, findById, deleteById, getAll, checkStockAvailability, reduceStockOnOrderCreated };
 
 export default productService;
