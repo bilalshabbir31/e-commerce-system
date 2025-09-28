@@ -1,1 +1,1 @@
-export const ORDER_CREATED_EVENT = "order.created";
+export const ORDER_CREATED_EVENT = "ORDER_CREATED";
