@@ -1,0 +1,1 @@
+export const ORDER_CREATED_EVENT = "ORDER_CREATED";
