@@ -2,6 +2,7 @@ import * as grpc from '@grpc/grpc-js';
 import * as protoLoader from '@grpc/proto-loader';
 import path from 'path';
 import { checkUser } from './handlers/userHandler';
+import logger from '../config/logger';
 
 const PROTO_PATH = path.join(__dirname, '../../../shared/proto/user.proto');
 
@@ -17,6 +18,6 @@ export const startGrpcServer = () => {
   });
 
   server.bindAsync('0.0.0.0:50051', grpc.ServerCredentials.createInsecure(), () => {
-    console.log('🚀 gRPC Server running on port 50051');
+    logger.info('🚀 gRPC Server running on port 50051');
   })
 }
